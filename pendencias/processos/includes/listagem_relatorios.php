@@ -96,7 +96,7 @@ foreach ($relatoriosAgrupados as $avaliacoes) {
 
         $resultados .= '
             <tr class="'.$class.'">
-                <td class="text-nowrap text-center">'.$aval->fase_seq.'</td>
+                <td class="text-nowrap text-center">'.$aval->fase_avaliacao.'</td>
 
                 <td class="text-nowrap">
                     <a href="../forms/'.$aval->form.'/vista.php?p='.$aval->id_rel.'&v='.$aval->ver.'" target="_blank">
