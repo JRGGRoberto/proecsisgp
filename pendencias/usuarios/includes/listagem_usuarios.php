@@ -84,11 +84,11 @@
                                                                             <?= htmlspecialchars($proposta->titulo ?? '') ?>
                                                                         </td>
                                                                         <td class="text-center">
-                                                                            <?= htmlspecialchars($proposta->fase_avaliacao ?? '') ?>
+                                                                            <?= htmlspecialchars($proposta->fase_seq ?? '') ?>
                                                                         </td>
                                                                         <td class="text-center align-middle">
                                                                             <span class="badge badge-warning px-2 py-1">
-                                                                                <?= (int) $proposta->dias_permanencia ?> dias
+                                                                                <?= (int) $proposta->dias_parados ?> dias
                                                                             </span>
                                                                         </td>
                                                                     </tr>
@@ -139,7 +139,7 @@
                                                                         </td>
                                                                         <td class="text-center align-middle">
                                                                             <span class="badge badge-warning px-2 py-1">
-                                                                                <?= (int) $relatorio->dias_permanencia ?> dias
+                                                                                <?= (int) $relatorio->dias_parados ?> dias
                                                                             </span>
                                                                         </td>
                                                                     </tr>

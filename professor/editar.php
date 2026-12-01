@@ -39,7 +39,7 @@ from
   anos a 
   left join vinculo v on a.ano = v.ano and id_prof = "'.$obProfessor->id.'"
 where 
-  a.ano >=  YEAR(CURDATE());';
+  a.ano >=  YEAR(CURDATE()) and a.edt = 1;';
 
 $padsv = '';
 $vinculos = Outros::qry($whereVinc);

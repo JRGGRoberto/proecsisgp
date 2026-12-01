@@ -61,7 +61,9 @@ echo $ip; ?>"
         <input type="hidden" name="moreInformations" id="moreInformations" value="">
       
       </form>
-      <a href="https://senha.unespar.edu.br/" class="btn btn-primary btn-sm float-right">📑 Recuperar senha</a>
+      <!-- a href="https://senha.unespar.edu.br/" class="btn btn-primary btn-sm float-right">📑 Recuperar senha</a -->
+      <a href="./recuperar.php" class="btn btn-primary btn-sm float-right">📑 Recuperar senha</a>
+            
 
     </div>
     <script>

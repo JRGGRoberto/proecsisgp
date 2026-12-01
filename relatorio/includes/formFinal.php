@@ -328,7 +328,7 @@ if ($tf == 'pr') {
             </label>
             <div>Caso haja recursos envolvidos na ação, elaborar o Relatório Financeiro, utilize um modelo fornecido pela Pró-Reitoria de Administração e Finanças
             </div>
-            <a href="https://praf.unespar.edu.br/downloads" target="_blank">Modelos PRAF</a>. Depois de preenchido, anexe o arquivo no seção Anexos.
+            <a href="https://praf.unespar.edu.br/" target="_blank">Modelos PRAF</a>. Depois de preenchido, anexe o arquivo no seção Anexos.
           </div>
         </div>
       </div>
