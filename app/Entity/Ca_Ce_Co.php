@@ -44,4 +44,17 @@ class Ca_Ce_Co
         return (new Database('ca_ce_co'))->select($where, $order, $limit, $fields)
                                       ->fetchAll(\PDO::FETCH_CLASS, self::class);
     }
+
+
+    public static function getColegiadosByCampus($campus)
+    {
+        return (new Database('ca_ce_co'))
+            ->select(
+                "campus = '".$campus."'",
+                'colegiado asc',
+                null,
+                'distinct co_id, colegiado'
+            )
+            ->fetchAll(\PDO::FETCH_CLASS, self::class);
+    }
 }

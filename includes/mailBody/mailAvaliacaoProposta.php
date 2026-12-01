@@ -1,6 +1,6 @@
 <?php
 
-use App\Entity\Pendencias;
+use App\Entity\Pendencias_Old;
 use App\Entity\Professor;
 use App\Entity\Projeto;
 

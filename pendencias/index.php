@@ -5,12 +5,24 @@ require '../vendor/autoload.php';
 use App\Session\Login;
 
 Login::requireLogin();
+
 $user = Login::getUsuarioLogado();
+
+require './usuarios/processar_notificacao.php';
 
 require '../includes/header.php';
 
 $tipo = $_GET['tipo'] ?? 'usuarios';
 $currentUrl = $_SERVER['REQUEST_URI'];
+
+
+$listaAberta = '';
+
+if (isset($_GET['pagina_relatorios'])) {
+    $listaAberta = 'relatorios';
+} elseif (isset($_GET['pagina_propostas'])) {
+    $listaAberta = 'propostas';
+}
 
 ?>
 
@@ -46,7 +58,10 @@ $currentUrl = $_SERVER['REQUEST_URI'];
                 $fase_seq = filter_input(INPUT_GET, 'fase_seq', FILTER_VALIDATE_INT);
                 $diasParados = filter_input(INPUT_GET, 'dias_parados', FILTER_VALIDATE_INT);
             ?>
-
+            <p class="text-muted">
+                Selecione o tipo de pendência que deseja visualizar.
+            </p>
+            
             <div class="card mt-3 mb-3">
                 <div class="card-body">
                     <form method="get">
@@ -133,11 +148,11 @@ $currentUrl = $_SERVER['REQUEST_URI'];
                 <div class="card">
                     <div class="card-header bg-white" id="headingPropostas">
                         <h5 class="mb-0">
-                            <button class="btn btn-link text-dark text-decoration-none"
+                            <button class="btn btn-link text-dark text-decoration-none <?= $listaAberta === 'propostas' ? '' : 'collapsed' ?>"
                                     type="button"
                                     data-toggle="collapse"
                                     data-target="#collapsePropostas"
-                                    aria-expanded="true"
+                                    aria-expanded="<?= $listaAberta === 'propostas' ? 'true' : 'false' ?>"
                                     aria-controls="collapsePropostas">
                                 <strong>Propostas pendentes</strong>
                                 <span class="badge badge-primary ml-2">
@@ -147,8 +162,8 @@ $currentUrl = $_SERVER['REQUEST_URI'];
                         </h5>
                     </div>
 
-                    <div id="collapsePropostas"
-                        class="collapse"
+                   <div id="collapsePropostas"
+                        class="collapse <?= $listaAberta === 'propostas' ? 'show' : '' ?>"
                         aria-labelledby="headingPropostas"
                         data-parent="#accordionProcessos">
                         <div class="card-body">
@@ -160,11 +175,11 @@ $currentUrl = $_SERVER['REQUEST_URI'];
                 <div class="card">
                     <div class="card-header bg-white" id="headingRelatorios">
                         <h5 class="mb-0">
-                            <button class="btn btn-link text-dark text-decoration-none collapsed"
+                            <button class="btn btn-link text-dark text-decoration-none <?= $listaAberta === 'relatorios' ? '' : 'collapsed' ?>"
                                     type="button"
                                     data-toggle="collapse"
                                     data-target="#collapseRelatorios"
-                                    aria-expanded="false"
+                                    aria-expanded="<?= $listaAberta === 'relatorios' ? 'true' : 'false' ?>"
                                     aria-controls="collapseRelatorios">
                                 <strong>Relatórios pendentes</strong>
                                 <span class="badge badge-primary ml-2">
@@ -175,7 +190,7 @@ $currentUrl = $_SERVER['REQUEST_URI'];
                     </div>
 
                     <div id="collapseRelatorios"
-                        class="collapse"
+                        class="collapse <?= $listaAberta === 'relatorios' ? 'show' : '' ?>"
                         aria-labelledby="headingRelatorios"
                         data-parent="#accordionProcessos">
                         <div class="card-body">

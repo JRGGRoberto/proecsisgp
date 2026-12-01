@@ -3,7 +3,7 @@
 require '../vendor/autoload.php';
 
 use App\Entity\EmailService;
-use App\Entity\Pendencias;
+use App\Entity\Pendencias_Old;
 use App\Entity\Projeto;
 use App\Entity\ProjMaster;
 use App\Session\Login;
@@ -83,7 +83,7 @@ if ($resultado['primeira_submit']) {
 if ($resultado['foi_reprovado']) {
     criarPendencia($obProjeto->id, 'n', 'prop');
     $where = 'id_ref = "'.$obProjeto->id.'" AND tipo_pendencia = "prop"';
-    $pendecia = Pendencias::getRegistros($where);
+    $pendecia = Pendencias_Old::getRegistros($where);
     $id_ref = $pendecia[0]->id_ref;
     excluirPendencia($id_ref, 'prop');
     $mail->avaliacaoProposta($projMast, 'n');
