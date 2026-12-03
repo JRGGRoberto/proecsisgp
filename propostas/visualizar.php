@@ -31,6 +31,8 @@ $jan = $_GET['w'];
 $obProjeto = new Projeto();
 $obProjeto = Projeto::getProjeto($id, $ver); // getProjetoView($id, $ver);
 
+// ********* */
+
 $obProfessor = (object) Professor::getProfessor($obProjeto->id_prof);
 
 // VALIDAÇÃO DA TIPO
@@ -270,8 +272,8 @@ if ($obProjeto->regras == '6204ba97-7f1a-499e-a17d-118d305bf7e4') {
     $email = $obProfessor->email;
 } elseif ($obProjeto->regras == 'a45daba2-12ec-11ef-b2c8-0266ad9885af') {
     $dadosAgentes = (object) Agente::get($obProjeto->id_prof);
-    $telefone = $dadosAgentes->telefone;
-    $email = $dadosAgentes->email;
+    $telefone = $dadosAgentes->telefone ?? '';
+    $email = $dadosAgentes->email ?? '';
 }
 
 $html .=

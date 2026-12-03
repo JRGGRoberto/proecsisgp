@@ -5,8 +5,6 @@ use App\Entity\AvaliaRelatorios;
 
 // Listagem dos relatórios já realizados
 
-$condicoes = [];
-
 switch ($user['config']) {
     case 0: // Ag ou Prof
         array_push($condicoes,

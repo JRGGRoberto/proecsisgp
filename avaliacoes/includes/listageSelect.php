@@ -159,7 +159,11 @@ include './includes/'.$opcoes[$tpAvaliacao][1];
  
         <div class="col-1 d-flex align-items-end">
           <button type="submit" class="btn btn-primary btn-sm mr-2">Filtrar</button>
-          <button id="limpar" class="btn btn-primary btn-sm mr-2" onclick="Limpar()">x</button>
+          <button type="button" id="limpar"
+                  class="btn btn-primary btn-sm mr-2"
+                  onclick="Limpar()">
+              x
+          </button>        
         </div>
 
       </div>
@@ -185,15 +189,14 @@ include './includes/'.$opcoes[$tpAvaliacao][1];
     btnX.hidden = true;
   }
   
-  function showLimpar(){
-
-   console.log('a');
-
-    if((titulo.length > 0 ) | (nome_prof.length > 0)| (protocolo.length > 0)) {
-        btnX.hidden = true;
-    }
+  function showLimpar() {
+    btnX.hidden = !(
+      titulo.value.length > 0 ||
+      nome_prof.value.length > 0 ||
+      protocolo.value.length > 0
+    );
   }
- 
+  
   
 </script>
 

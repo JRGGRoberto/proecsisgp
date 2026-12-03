@@ -42,9 +42,9 @@ class AvaliaRelatorios
      */
     public static function getQntdRegistros($where = null)
     {
-        return (new Database('avaliacoes_rel'))->select($where, null, null, 'COUNT(*) as qtd')
-                                      ->fetchObject()
-                                      ->qtd;
+        return (new Database('avalia_relatorios'))->select($where, null, null, 'COUNT(*) as qtd')
+            ->fetchObject()
+            ->qtd;
     }
 
     /**
