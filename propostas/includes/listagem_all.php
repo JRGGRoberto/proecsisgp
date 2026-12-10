@@ -38,214 +38,214 @@ $resultados = '<div id="accordion">';
 // print_r($user);
 // echo '</pre>';
 foreach ($projetos as $proj) {
-    $nomeExten = mudaAbreviacaoTipoPropostas($proj->tipo_exten);
+  $nomeExten = mudaAbreviacaoTipoPropostas($proj->tipo_exten);
 
-    ++$qnt1;
+  ++$qnt1;
 
-    is_null($proj->submetido_para) ? $col = 'A definir' : $col = $proj->submetido_para;
+  is_null($proj->submetido_para) ? $col = 'A definir' : $col = $proj->submetido_para;
 
-    $dataFim = '';
+  $dataFim = '';
 
-    $tamanho = mb_strlen($proj->vigen_fim ?? '');
+  $tamanho = mb_strlen($proj->vigen_fim ?? '');
 
-    if ($tamanho > 8) {
-        $dataFim = substr($proj->vigen_fim, 8, 2).'/'
-          .substr($proj->vigen_fim, 5, 2).'/'
-          .substr($proj->vigen_fim, 0, 4);
-    }
+  if ($tamanho > 8) {
+      $dataFim = substr($proj->vigen_fim, 8, 2).'/'
+        .substr($proj->vigen_fim, 5, 2).'/'
+        .substr($proj->vigen_fim, 0, 4);
+  }
 
-    $dataInicio = '';
-    $tamanho = mb_strlen($proj->vigen_ini ?? '');
-    if ($tamanho > 8) {
-        $dataInicio = substr($proj->vigen_ini, 8, 2).'/'
-          .substr($proj->vigen_ini, 5, 2).'/'
-          .substr($proj->vigen_ini, 0, 4);
-    }
+  $dataInicio = '';
+  $tamanho = mb_strlen($proj->vigen_ini ?? '');
+  if ($tamanho > 8) {
+      $dataInicio = substr($proj->vigen_ini, 8, 2).'/'
+        .substr($proj->vigen_ini, 5, 2).'/'
+        .substr($proj->vigen_ini, 0, 4);
+  }
 
-    $estadoOriginal = $proj->estado;
-    $estado = getEstadoProjeto($estadoOriginal);
+  $estadoOriginal = $proj->estado;
+  $estado = getEstadoProjeto($estadoOriginal, $userConfig);
 
-    $proj->estado = $estado['badge'];
+  $proj->estado = $estado['badge'];
 
-    $estadoNome = $estado['nome'];
-    $botoesEstado = getBotoesProjeto(
-        $proj,
-        $user,
-        $userId,
-        $estadoOriginal
-    );
+  $estadoNome = $estado['nome'];
+  $botoesEstado = getBotoesProjeto(
+      $proj,
+      $user,
+      $userId,
+      $estadoOriginal
+  );
 
-    $btn = $botoesEstado['botoes'];
+  $btn = $botoesEstado['botoes'];
 
-    $where = 'id_proj = "'.$proj->id.'"';
-    $order = 'ver desc, fase_seq desc';
+  $where = 'id_proj = "'.$proj->id.'"';
+  $order = 'ver desc, fase_seq desc';
 
-    $avaliacoesAnteriores = Avaliacoes::getRegistros(
-        $where,
-        $order,
-        null
-    );
+  $avaliacoesAnteriores = Avaliacoes::getRegistros(
+      $where,
+      $order,
+      null
+  );
 
-    $qntAvaliacoes = count($avaliacoesAnteriores);
+  $qntAvaliacoes = count($avaliacoesAnteriores);
 
-    $avaliacoesTabela = '';
-    $ultimaAvaliacao = '';
-    $btnAvaliacoes = '';
+  $avaliacoesTabela = '';
+  $ultimaAvaliacao = '';
+  $btnAvaliacoes = '';
 
-    // usuarios q podem visualizar as avaliacoes
-    $podeVerAvaliacoes = in_array($userConfig, $osCabeca) || $userId == $proj->id_prof;
+  // usuarios q podem visualizar as avaliacoes
+  $podeVerAvaliacoes = in_array($userConfig, $osCabeca) || $userId == $proj->id_prof;
 
-    if ($podeVerAvaliacoes && $qntAvaliacoes > 0) {
-        $retorno = montarTblAvalProp(
-            $avaliacoesAnteriores,
-            $proj->id,
-        );
+  if ($podeVerAvaliacoes && $qntAvaliacoes > 0) {
+      $retorno = montarTblAvalProp(
+          $avaliacoesAnteriores,
+          $proj->id,
+      );
 
-        /*
-          * [0] = tabela/listagem das avaliações
-          * [1] = última avaliação
-          * [2] = botões
-        */
-        $avaliacoesTabela = $retorno[1];
-        $ultimaAvaliacao = $retorno[0];
-        $btnAvaliacoes = $retorno[2] ?? '';
-    }
+      /*
+        * [0] = tabela/listagem das avaliações
+        * [1] = última avaliação
+        * [2] = botões
+      */
+      $avaliacoesTabela = $retorno[1];
+      $ultimaAvaliacao = $retorno[0];
+      $btnAvaliacoes = $retorno[2] ?? '';
+  }
 
-    // card proj
-    $resultados .= '
-      <div class="card mt-3">
-        <div class="card-header">
-          <div class="row mb-1">
-            <div class="col">
-              📃 <strong>Título:</strong>
-              <a
-                class="collapsed card-link"
-                data-toggle="collapse"
-                href="#p'.$proj->id.'"
-              >
-                <strong>'.$proj->titulo.'</strong>
-              </a>
-            </div>
-          </div>
-          <div class="row mb-1">
-              <div class="col-md-4">
-                  <strong>Coordenador:</strong>
-                  '.$proj->coord.'
-              </div>
-              <div class="col-md-4">
-                  <strong>Colegiado:</strong>
-                  '.$col.'
-              </div>
-              <div class="col-md-4">
-                  <strong>Campus:</strong>
-                  '.$proj->campus.'
-              </div>
-          </div>
-          <div class="row mb-1">
-              <div class="col-md-4">
-                  <strong>Situação:</strong>
-                  '.$proj->estado.'
-              </div>
-              <div class="col-md-4">
-                  <strong>Protocolo:</strong>
-                  '.$proj->protocolo.'
-              </div>
-              <div class="col-md-4">
-                  <strong>Vigência:</strong>
-                  '.$dataInicio.' - '.$dataFim.'
-              </div>
-          </div>
-          <div class="row">
-              <div class="col">
-                  <strong>Tipo de Proposta:</strong>
-                  '.$nomeExten.'
-              </div>
+  // card proj
+  $resultados .= '
+    <div class="card mt-3">
+      <div class="card-header">
+        <div class="row mb-1">
+          <div class="col">
+            📃 <strong>Título:</strong>
+            <a
+              class="collapsed card-link"
+              data-toggle="collapse"
+              href="#p'.$proj->id.'"
+            >
+              <strong>'.$proj->titulo.'</strong>
+            </a>
           </div>
         </div>
-        <div
-          chat
-          id="p'.$proj->id.'"
-          class="collapse"
-          data-parent="#accordion"
-        >
-          <div class="card-body">
-            <!-- Resumo -->
-            <div class="row">
-              <div class="col-12">
-                <p>
-                  <strong>Resumo:</strong>
-                  '.resumirTexto($proj->resumo).'
-                </p>
-              </div>
+        <div class="row mb-1">
+            <div class="col-md-4">
+                <strong>Coordenador:</strong>
+                '.$proj->coord.'
             </div>
-
-            <!-- Botões do projeto -->
-            <div class="mb-3">
-              '.$btn.'
+            <div class="col-md-4">
+                <strong>Colegiado:</strong>
+                '.$col.'
             </div>
-            ';
-    if ($proj->aprov_auto == 1) {
-        $resultados .= '
-          <div class="mb-2">
-            <span class="badge badge-info p-2">
-              Projeto aprovado via e-Protocolo.
-            </span>
-          </div>
-        ';
-    } else {
-        $estadosPermitidos = [
-            'Finalizado',
-            'Em execução',
-            'Não iniciado',
-            'Em avaliação',
-        ];
-    }
-
-    // tabela de avaliações
-    if ($podeVerAvaliacoes) {
-        $resultados .= '
-          <div class="mb-2">
-            <hr>
-            <strong>Tramitação da Proposta</strong>
-          </div>
-        ';
-        if ($qntAvaliacoes > 0) {
-            $idCollapseAvaliacoes = 'avaliacoes-proj-'.$proj->id;
-            $resultados .= '
-            <button
-              class="btn btn-primary btn-sm mb-2"
-              type="button"
-              data-toggle="collapse"
-              data-target="#'.$idCollapseAvaliacoes.'"
-              aria-expanded="false"
-              aria-controls="'.$idCollapseAvaliacoes.'"
-            >
-              📋 Avaliações
-            </button>
-
-            <div id="'.$idCollapseAvaliacoes.'" class="collapse">
-              <div class="table-responsive">
-                '.$avaliacoesTabela.'
-              </div>
+            <div class="col-md-4">
+                <strong>Campus:</strong>
+                '.$proj->campus.'
             </div>
-          ';
-            if (!empty($btnAvaliacoes)) {
-                $resultados .= '<div class="mt-2">'.$btnAvaliacoes.'</div>';
-            }
-        } else {
-            $resultados .= '
-            <span class="badge badge-info">
-              Não possui avaliações.
-            </span>
-          ';
-        }
-    }
-
-    $resultados .= '
-          </div>
+        </div>
+        <div class="row mb-1">
+            <div class="col-md-4">
+                <strong>Situação:</strong>
+                '.$proj->estado.'
+            </div>
+            <div class="col-md-4">
+                <strong>Protocolo:</strong>
+                '.$proj->protocolo.'
+            </div>
+            <div class="col-md-4">
+                <strong>Vigência:</strong>
+                '.$dataInicio.' - '.$dataFim.'
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <strong>Tipo de Proposta:</strong>
+                '.$nomeExten.'
+            </div>
         </div>
       </div>
-    ';
+      <div
+        chat
+        id="p'.$proj->id.'"
+        class="collapse"
+        data-parent="#accordion"
+      >
+        <div class="card-body">
+          <!-- Resumo -->
+          <div class="row">
+            <div class="col-12">
+              <p>
+                <strong>Resumo:</strong>
+                '.resumirTexto($proj->resumo).'
+              </p>
+            </div>
+          </div>
+
+          <!-- Botões do projeto -->
+          <div class="mb-3">
+            '.$btn.'
+          </div>
+          ';
+  if ($proj->aprov_auto == 1) {
+      $resultados .= '
+        <div class="mb-2">
+          <span class="badge badge-info p-2">
+            Projeto aprovado via e-Protocolo.
+          </span>
+        </div>
+      ';
+  } else {
+      $estadosPermitidos = [
+          'Finalizado',
+          'Em execução',
+          'Não iniciado',
+          'Em avaliação',
+      ];
+  }
+
+  // tabela de avaliações
+  if ($podeVerAvaliacoes) {
+      $resultados .= '
+        <div class="mb-2">
+          <hr>
+          <strong>Tramitação da Proposta</strong>
+        </div>
+      ';
+      if ($qntAvaliacoes > 0) {
+          $idCollapseAvaliacoes = 'avaliacoes-proj-'.$proj->id;
+          $resultados .= '
+          <button
+            class="btn btn-primary btn-sm mb-2"
+            type="button"
+            data-toggle="collapse"
+            data-target="#'.$idCollapseAvaliacoes.'"
+            aria-expanded="false"
+            aria-controls="'.$idCollapseAvaliacoes.'"
+          >
+            📋 Avaliações
+          </button>
+
+          <div id="'.$idCollapseAvaliacoes.'" class="collapse">
+            <div class="table-responsive">
+              '.$avaliacoesTabela.'
+            </div>
+          </div>
+        ';
+          if (!empty($btnAvaliacoes)) {
+              $resultados .= '<div class="mt-2">'.$btnAvaliacoes.'</div>';
+          }
+      } else {
+          $resultados .= '
+          <span class="badge badge-info">
+            Não possui avaliações.
+          </span>
+        ';
+      }
+  }
+
+  $resultados .= '
+        </div>
+      </div>
+    </div>
+  ';
 }
 
 if ($qnt1 > 0) {

@@ -441,6 +441,34 @@ function createBT($tipo, $id, $ver = null, $form = null, $tipo_exten = null, $ti
             } else {
                 return '';
             }
+        case 'anexar_rel':
+        return '
+            <div class="btn-group mb-2">
+                <button
+                    type="button"
+                    class="btn btn-primary btn-sm dropdown-toggle"
+                    data-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    📋 Inserir Relatório
+                </button>
+
+                <div class="dropdown-menu">
+                    <a class="dropdown-item btn-sm" href="../relatorio_dec/cadastrarf.php?t=2&i='.$id.'&f=re">
+                        Relatório final com pedido de Renovação
+                    </a>
+
+                    <a class="dropdown-item btn-sm" href="../relatorio_dec/cadastrarf.php?t=2&i='.$id.'&f=pr">
+                        Relatório final com pedido de Prorrogação
+                    </a>
+
+                    <a class="dropdown-item btn-sm" href="../relatorio_dec/cadastrarf.php?t=2&i='.$id.'&f=fi">
+                        Relatório final
+                    </a>
+                </div>
+            </div>
+        ';
             // no break
         default:
             return '';
@@ -781,7 +809,6 @@ function aguardandoRelatorio($p, $userId)
 
     // puxa os cabeça
     $usuariosEspecificos = getUsuariosEspecificos();
-
     $rel = Outros::qry(" 
         SELECT 
             r.id,   
@@ -810,9 +837,15 @@ function aguardandoRelatorio($p, $userId)
     }
 
     $necessitaAlteracoes = false;
+    $temRelatorioEmAvaliacao = false;
 
     if (isset($rel)) {
         foreach ($rel as $relatorio) {
+
+            if ($relatorio->publicado != 1) {
+                $temRelatorioEmAvaliacao = true;
+            }
+
             // puxando cada avaliacao do relatorio
             $avaliacoes = Outros::qry("
                     SELECT  
@@ -828,7 +861,7 @@ function aguardandoRelatorio($p, $userId)
             $link = in_array($relatorio->tipo, ['fi', 're', 'pr']) ? 'f' : 'p';
 
             $infEtapas = '['.$relatorio->fase_atual.'/'.$relatorio->fases.']';
-
+            
             $resultadoRel = '<span class="badge badge-light">
                         Em avaliação '.$infEtapas.'
                     </span>';
@@ -884,15 +917,16 @@ function aguardandoRelatorio($p, $userId)
     // os cabeças
     } elseif (in_array($userId, $usuariosEspecificos)) {
         return [
-            'botoes' => createBT('visualizar', $i, $v).
-                (!empty($rel_Infos) ? '
+            'botoes' => createBT('visualizar', $i, $v)
+                .(!$temRelatorioEmAvaliacao ? createBT('anexar_rel', $i) : '') 
+                .(!empty($rel_Infos) ? '
                     <div class="mt-2 mb-1">
                         <strong>📊 Relatórios</strong>
                     </div>
                     <div class="ml-2">
                         '.$rel_Infos.'
                     </div>
-                ' : ''),
+                ': ''),  
             'necessitaAlteracoes' => $necessitaAlteracoes,
         ];
     } else {

@@ -328,6 +328,14 @@ class Projeto
                                       ->fetchObject(self::class);
     }
 
+
+    public static function getProjetoByProjMaster($id)
+    {
+        return (new Database('projmaster'))
+            ->select('id = "'.$id.'"')
+            ->fetchObject(self::class);
+    }
+
     /**
      * Método responsável por buscar uma Projeto com base em seu ID e Versão.
      *

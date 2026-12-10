@@ -1,6 +1,6 @@
 <?php
 
-function getEstadoProjeto($estado)
+function getEstadoProjeto($estado, $userCargo = null)
 {
     switch ($estado) {
         case 0:
@@ -26,12 +26,30 @@ function getEstadoProjeto($estado)
                 'badge' => '<span class="badge badge-primary">Em execução</span>',
                 'nome' => 'Em execução',
             ];
-
         case 4:
             return [
-                'badge' => '<span class="badge badge-success">Aguarde Relatório Final</span>',
-                'nome' => 'Aguarde Relatório Final',
+                'badge' => '<span class="badge badge-info">Aguardando relatório final</span>',
+                'nome' => 'Aguardando relatório final',
             ];
+
+        case 41:
+            return [
+                'badge' => '<span class="badge badge-warning">Relatório final em avaliação</span>',
+                'nome' => 'Relatório final em avaliação',
+            ];
+
+       case 42:
+        if (in_array($userCargo, ['3'])) {
+            return [
+                'badge' => '<span class="badge badge-danger">Relatório final necessita adequações</span>',
+                'nome' => 'Relatório final necessita adequações',
+            ];
+        }
+
+        return [
+            'badge' => '<span class="badge badge-warning">Relatório final em avaliação</span>',
+            'nome' => 'Relatório final em avaliação',
+        ];
 
         case 5:
         case 51:
@@ -87,6 +105,8 @@ function getBotoesProjeto($proj, $user, $userId, $estado)
             return emExecucao($proj, $userId);
 
         case 4:
+        case 41:
+        case 42:
             return aguardandoRelatorio($proj, $userId);
 
         case 5:
@@ -114,5 +134,31 @@ function getBotoesProjeto($proj, $user, $userId, $estado)
                 'botoes' => '',
                 'necessitaAlteracoes' => false,
             ];
+    }
+}
+
+function getEstadoRelatorio($estado)
+{
+    switch ($estado) {
+        case 'em_avaliacao':
+            return [
+                'badge' => '<span class="badge badge-warning">Relatório em avaliação</span>',
+                'nome' => 'Relatório em avaliação',
+            ];
+
+        case 'adequacoes':
+            return [
+                'badge' => '<span class="badge badge-danger">Relatório necessita adequações</span>',
+                'nome' => 'Relatório necessita adequações',
+            ];
+
+        case 'aprovado':
+            return [
+                'badge' => '<span class="badge badge-success">Finalizado</span>',
+                'nome' => 'Finalizado',
+            ];
+
+        default:
+            return getEstadoProjeto(4);
     }
 }

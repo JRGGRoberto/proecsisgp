@@ -77,7 +77,7 @@ foreach ($projetos as $proj) {
   $necessitaAlteracoes = $botoesEstado['necessitaAlteracoes'];
 
   if ($necessitaAlteracoes) {
-    $proj->estado = '<span class="badge badge-danger">Aguarde Relatório Final - Necessário adequações</span>';
+    $proj->estado = '<span class="badge badge-danger">Relatório final necessita adequações</span>';
   } else {
     $proj->estado = $estado['badge'];
   }
