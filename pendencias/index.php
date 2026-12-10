@@ -15,7 +15,6 @@ require '../includes/header.php';
 $tipo = $_GET['tipo'] ?? 'usuarios';
 $currentUrl = $_SERVER['REQUEST_URI'];
 
-
 $listaAberta = '';
 
 if (isset($_GET['pagina_relatorios'])) {
@@ -37,10 +36,10 @@ if (isset($_GET['pagina_relatorios'])) {
             class="custom-select custom-select-sm w-auto"
             role="button"
             onchange="this.form.submit()">
-            <option value="usuarios" <?= $tipo === 'usuarios' ? 'selected' : '' ?>>
+            <option value="usuarios" <?php echo $tipo === 'usuarios' ? 'selected' : ''; ?>>
                 Professores e Agentes
             </option>
-            <option value="processos" <?= $tipo === 'processos' ? 'selected' : '' ?>>
+            <option value="processos" <?php echo $tipo === 'processos' ? 'selected' : ''; ?>>
                 Propostas e Relatórios
             </option>
         </select>
@@ -49,15 +48,15 @@ if (isset($_GET['pagina_relatorios'])) {
 
 <?php
     if ($tipo === 'usuarios') {
-            require './usuarios/usuarios.php';
-    }   elseif ($tipo === 'processos') {
-            // Filtros gerais
-                $nome_prof = htmlspecialchars(filter_input(INPUT_GET, 'nome_prof') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                $titulo = htmlspecialchars(filter_input(INPUT_GET, 'titulo') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                $protocolo = htmlspecialchars(filter_input(INPUT_GET, 'protocolo') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                $fase_seq = filter_input(INPUT_GET, 'fase_seq', FILTER_VALIDATE_INT);
-                $diasParados = filter_input(INPUT_GET, 'dias_parados', FILTER_VALIDATE_INT);
-            ?>
+        require './usuarios/usuarios.php';
+    } elseif ($tipo === 'processos') {
+        // Filtros gerais
+        $nome_prof = htmlspecialchars(filter_input(INPUT_GET, 'nome_prof') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $titulo = htmlspecialchars(filter_input(INPUT_GET, 'titulo') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $protocolo = htmlspecialchars(filter_input(INPUT_GET, 'protocolo') ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $fase_seq = filter_input(INPUT_GET, 'fase_seq', FILTER_VALIDATE_INT);
+        $diasParados = filter_input(INPUT_GET, 'dias_parados', FILTER_VALIDATE_INT);
+        ?>
             <p class="text-muted">
                 Selecione o tipo de pendência que deseja visualizar.
             </p>
@@ -66,7 +65,6 @@ if (isset($_GET['pagina_relatorios'])) {
                 <div class="card-body">
                     <form method="get">
                         <input type="hidden" name="tipo" value="processos">
-
                         <div class="row">
                             <div class="col-md-4">
                                 <label>Título</label>
@@ -75,7 +73,7 @@ if (isset($_GET['pagina_relatorios'])) {
                                     name="titulo"
                                     id="titulo"
                                     class="form-control form-control-sm"
-                                    value="<?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?php echo htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8'); ?>"
                                 >
                             </div>
 
@@ -86,7 +84,7 @@ if (isset($_GET['pagina_relatorios'])) {
                                     name="nome_prof"
                                     id="nome_prof"
                                     class="form-control form-control-sm"
-                                    value="<?= htmlspecialchars($nome_prof, ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?php echo htmlspecialchars($nome_prof, ENT_QUOTES, 'UTF-8'); ?>"
                                 >
                             </div>
 
@@ -97,7 +95,7 @@ if (isset($_GET['pagina_relatorios'])) {
                                     name="protocolo"
                                     id="protocolo"
                                     class="form-control form-control-sm"
-                                    value="<?= htmlspecialchars($protocolo, ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?php echo htmlspecialchars($protocolo, ENT_QUOTES, 'UTF-8'); ?>"
                                 >
                             </div>
 
@@ -105,11 +103,11 @@ if (isset($_GET['pagina_relatorios'])) {
                                 <label>Fase</label>
                                 <select name="fase_seq" id="fase_seq" class="form-control form-control-sm">
                                     <option value="">Todas</option>
-                                    <?php for ($i = 1; $i <= 6; $i++): ?>
-                                        <option value="<?= $i ?>" <?= $fase_seq == $i ? 'selected' : '' ?>>
-                                            Fase <?= $i ?>
+                                    <?php for ($i = 1; $i <= 6; ++$i) { ?>
+                                        <option value="<?php echo $i; ?>" <?php echo $fase_seq == $i ? 'selected' : ''; ?>>
+                                            Fase <?php echo $i; ?>
                                         </option>
-                                    <?php endfor; ?>
+                                    <?php } ?>
                                 </select>
                             </div>
 
@@ -117,10 +115,10 @@ if (isset($_GET['pagina_relatorios'])) {
                                 <label>Dias parados</label>
                                 <select name="dias_parados" id="dias_parados" class="form-control form-control-sm">
                                     <option value="">Todos</option>
-                                    <option value="10" <?= $diasParados == 10 ? 'selected' : '' ?>>
+                                    <option value="10" <?php echo $diasParados == 10 ? 'selected' : ''; ?>>
                                         10 dias ou mais
                                     </option>
-                                    <option value="30" <?= $diasParados == 30 ? 'selected' : '' ?>>
+                                    <option value="30" <?php echo $diasParados == 30 ? 'selected' : ''; ?>>
                                         30 dias ou mais
                                     </option>
                                 </select>
@@ -140,30 +138,30 @@ if (isset($_GET['pagina_relatorios'])) {
             </div>
 
             <?php
-                require './processos/propostas.php';
-                require './processos/relatorios.php';
+            require './processos/propostas.php';
+        require './processos/relatorios.php';
         ?>
 
             <div class="accordion mt-3 mb-3" id="accordionProcessos">
                 <div class="card">
                     <div class="card-header bg-white" id="headingPropostas">
                         <h5 class="mb-0">
-                            <button class="btn btn-link text-dark text-decoration-none <?= $listaAberta === 'propostas' ? '' : 'collapsed' ?>"
+                            <button class="btn btn-link text-dark text-decoration-none <?php echo $listaAberta === 'propostas' ? '' : 'collapsed'; ?>"
                                     type="button"
                                     data-toggle="collapse"
                                     data-target="#collapsePropostas"
-                                    aria-expanded="<?= $listaAberta === 'propostas' ? 'true' : 'false' ?>"
+                                    aria-expanded="<?php echo $listaAberta === 'propostas' ? 'true' : 'false'; ?>"
                                     aria-controls="collapsePropostas">
                                 <strong>Propostas pendentes</strong>
                                 <span class="badge badge-primary ml-2">
-                                    <?= $propostasParadasQtd ?>
+                                    <?php echo $propostasParadasQtd; ?>
                                 </span>
                             </button>
                         </h5>
                     </div>
 
                    <div id="collapsePropostas"
-                        class="collapse <?= $listaAberta === 'propostas' ? 'show' : '' ?>"
+                        class="collapse <?php echo $listaAberta === 'propostas' ? 'show' : ''; ?>"
                         aria-labelledby="headingPropostas"
                         data-parent="#accordionProcessos">
                         <div class="card-body">
@@ -175,22 +173,22 @@ if (isset($_GET['pagina_relatorios'])) {
                 <div class="card">
                     <div class="card-header bg-white" id="headingRelatorios">
                         <h5 class="mb-0">
-                            <button class="btn btn-link text-dark text-decoration-none <?= $listaAberta === 'relatorios' ? '' : 'collapsed' ?>"
+                            <button class="btn btn-link text-dark text-decoration-none <?php echo $listaAberta === 'relatorios' ? '' : 'collapsed'; ?>"
                                     type="button"
                                     data-toggle="collapse"
                                     data-target="#collapseRelatorios"
-                                    aria-expanded="<?= $listaAberta === 'relatorios' ? 'true' : 'false' ?>"
+                                    aria-expanded="<?php echo $listaAberta === 'relatorios' ? 'true' : 'false'; ?>"
                                     aria-controls="collapseRelatorios">
                                 <strong>Relatórios pendentes</strong>
                                 <span class="badge badge-primary ml-2">
-                                    <?= $relatoriosParadosQtd ?>
+                                    <?php echo $relatoriosParadosQtd; ?>
                                 </span>
                             </button>
                         </h5>
                     </div>
 
                     <div id="collapseRelatorios"
-                        class="collapse <?= $listaAberta === 'relatorios' ? 'show' : '' ?>"
+                        class="collapse <?php echo $listaAberta === 'relatorios' ? 'show' : ''; ?>"
                         aria-labelledby="headingRelatorios"
                         data-parent="#accordionProcessos">
                         <div class="card-body">
@@ -206,11 +204,8 @@ if (isset($_GET['pagina_relatorios'])) {
   
 
 <?php
-   
-
 
 require '../includes/footer.php';
-
 
 ?>
 

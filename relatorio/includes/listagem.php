@@ -2,6 +2,9 @@
 
 use App\Entity\AvaliaRelatorios;
 
+ini_set('display_errors', 0);
+error_reporting(E_ALL & ~E_WARNING);
+
 require '../includes/msgAlert.php';
 
 function tipo($tipo)

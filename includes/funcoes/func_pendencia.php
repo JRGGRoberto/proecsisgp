@@ -10,7 +10,7 @@ require_once 'func_formatDateHour.php';
 
 use App\Entity\Campi;
 use App\Entity\Colegiado;
-use App\Entity\Pendencias;
+use App\Entity\Pendencias_Old;
 use App\Entity\Projeto;
 use App\Entity\Solicitacao_adendos;
 use App\Entity\UuiuD;
@@ -116,7 +116,7 @@ function criarPendencia($id_ref, $resultado, $tipo_pendencia, $cargo_recebedor =
     $data_return = verificaResultado($id_ref, $resultado, $tipo_pendencia, $cargo_recebedor);
 
     $newId = UuiuD::gera();
-    $ObjPendencias = new Pendencias();
+    $ObjPendencias = new Pendencias_Old();
     // Gerar id
     $ObjPendencias->id = $newId;
     // Passado por parâmetro
@@ -138,7 +138,9 @@ function criarPendencia($id_ref, $resultado, $tipo_pendencia, $cargo_recebedor =
 
 // Para excluir a pendência é preciso passar o ID de referência
 // ID de avaliação/Solicitacao_adendos/projeto ou relatorios
-function excluirPendencia($id_ref, $tipo_pendencia){
-    (new Pendencias)->excluir($id_ref, $tipo_pendencia);
+function excluirPendencia($id_ref, $tipo_pendencia)
+{
+    (new Pendencias_Old())->excluir($id_ref, $tipo_pendencia);
+
     return true;
 }

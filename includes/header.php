@@ -49,20 +49,29 @@ if ($obAvaliador > 0) {
 }
 
 $menuAcompa = '';
+
 $qry123 = 'select distinct  prof_id from progradisp   where prof_id = "'.$obUsuario['id'].'"';
 $acompanha = Outros::qry($qry123);
-if (count($acompanha) > 0) {
+
+if (count($acompanha) > 0 || $obUsuario['config'] == '3' || $obUsuario['adm'] == 1) {
     $menuAcompa = '
     <div class="btn-group btn-group-sm">
-        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">Acompanhamento</button>
-        <div class="dropdown-menu">
-          <a class="dropdown-item btn-sm" href="../candidatos">Acompanhar</a>
+        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+            Acompanhamento
+        </button>
+        <div class="dropdown-menu">';
+    if (count($acompanha) > 0) {
+        $menuAcompa .= '
+            <a class="dropdown-item btn-sm" href="../candidatos">PIBIS / PIBEX</a>
+            <div class="dropdown-divider"></div>';
+    }
+    if ($obUsuario['config'] == '3' || $obUsuario['adm'] == 1) {
+        $menuAcompa .= '
+            <a class="dropdown-item btn-sm" href="../pendencias">Pendências</a>';
+    }
+    $menuAcompa .= '
         </div>
-    </div>
-
-    ';
-} else {
-    $menuAcompa = '';
+    </div>';
 }
 
 $menuMicro = '';
@@ -90,8 +99,7 @@ if ($obAvaliador > 0) {
 }
 
 if ($obUsuario['config'] == 3) {
-    $all .= "<div class='dropdown-divider'></div>
-  <a class='dropdown-item btn-sm' href='../projetos_parados/'>Projetos Parados</a>";
+    $all .= "<div class='dropdown-divider'></div>";
 }
 
 $adminOpts = '';
@@ -118,6 +126,7 @@ if ($obUsuario['adm'] == 1) {
           <div class='dropdown-divider'></div>";
 
     $adminOpts .= $qryAdm5;
+
     $adminOpts .= "<a class='dropdown-item btn-sm' href='../projetos_parados_all'>Propostas paradas ADM</a>
                         
           <div class='dropdown-divider'></div>
@@ -151,25 +160,25 @@ $validade = verificarCargosAdmin($obUsuario);
 
 <!doctype html>
 <html lang="pt-BR">
-  <head>
+    <head>
     <!-- Required meta tags -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../includes/bootstrap-4.6.2-dist/css/bootstrap.min.css">
-  <script src="../includes/jquery.min.js"></script>
-  <script src="../includes/popper.min.js"></script>
-  <script src="../includes/bootstrap-4.6.2-dist/js/bootstrap.bundle.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="../includes/bootstrap-4.6.2-dist/css/bootstrap.min.css">
+    <script src="../includes/jquery.min.js"></script>
+    <script src="../includes/popper.min.js"></script>
+    <script src="../includes/bootstrap-4.6.2-dist/js/bootstrap.bundle.min.js"></script>
 
 
-  <!-- para a inserção de leitor de xlsx -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- para a inserção de leitor de xlsx -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   
-  <!--
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+    <!--
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
 
 -->
   <link href="https://sistemaproec.unespar.edu.br/sistema/includes/summernote-bs4.min.css" rel="stylesheet">
@@ -297,26 +306,26 @@ img.remover {
         if (in_array($obUsuario['config'], [1, 2, 3]) or $obUsuario['adm'] == 1) {
             echo '<div class="dropdown-divider"></div>';
             echo '<a class="dropdown-item btn-sm" href="../projlist">Listar projetos para exportação</a>';
-            if ($obUsuario['config'] == 3 or $obUsuario['adm'] == 1) {
-                echo '<a class="dropdown-item btn-sm" href="../projetos_parados">Tramitação</a>';
-            }
+            // if ($obUsuario['config'] == 3 or $obUsuario['adm'] == 1) {
+            //     echo '<a class="dropdown-item btn-sm" href="../projetos_parados">Tramitação</a>';
+            // }
         }
             if ($obUsuario['config'] == '3') {
-                echo "<a class='dropdown-item btn-sm' href='../propostas_paradas'>Propostas paradas</a>
+                echo "
                         
-          <div class='dropdown-divider'></div>
-          <button class='btn btn-light dropdown-toggle' type='button' id='dropdownMenuButton' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>
-                Cad. propostas (para  terceiros) [ADM]
-          </button>
-         
-          <div class='dropdown-menu dropdown-menu-right' aria-labelledby='dropdownMenuButton'>
-                <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=4'>Novo Programa ADM</a>
-                <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=5'>Novo Projeto ADM</a>
-                <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=3'>Nova Prestação de Serviço ADM</a>
                 <div class='dropdown-divider'></div>
-                <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=1'>Novo Curso ADM</a>
-                <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=2'>Novo Evento ADM</a>
-          </div>";
+                <button class='btn btn-light dropdown-toggle' type='button' id='dropdownMenuButton' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'>
+                    Cad. propostas (para  terceiros) [ADM]
+                </button>
+            
+                <div class='dropdown-menu dropdown-menu-right' aria-labelledby='dropdownMenuButton'>
+                    <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=4'>Novo Programa ADM</a>
+                    <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=5'>Novo Projeto ADM</a>
+                    <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=3'>Nova Prestação de Serviço ADM</a>
+                    <div class='dropdown-divider'></div>
+                    <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=1'>Novo Curso ADM</a>
+                    <a class='dropdown-item btn-sm' href='../propostas/cadastrarADM.php?t=2'>Novo Evento ADM</a>
+                </div>";
             }
         }
         ?>
@@ -496,5 +505,4 @@ $idCampus = $obUsuario['ca_id'];
           echo "<span class='badge badge-danger float-right'>Admin</span>";
       }
   }
-fim:
 ?>

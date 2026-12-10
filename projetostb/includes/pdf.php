@@ -143,7 +143,7 @@ $html = '<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3
   ( ) Programa<br>
   ( x ) Projeto<br>
   ( ) Prestação de Serviço<br>
-  <p><strong>7. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós-Graduação (ACEC III).</strong>
+  <p><strong>7. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós-Graduação (ACE I).</strong>
   </p>
   ( ) Sim
   ( x ) Não

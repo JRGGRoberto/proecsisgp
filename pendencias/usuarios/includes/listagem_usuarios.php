@@ -35,9 +35,8 @@
 </form>
 
 <?php if ($mensagemNotificacao) { ?>
-    <div class="alert alert-<?php echo $mensagemNotificacao['tipo'] === 'erro' ? 'danger' : 'success'; ?> alert-dismissible fade show">
-        <?php echo htmlspecialchars($mensagemNotificacao['texto']); ?>
-
+    <div class="alert alert-<?php echo $mensagemNotificacao['tipo'] === 'erro' ? 'warning' : 'success'; ?> alert-dismissible fade show">
+        <?php echo $mensagemNotificacao['texto']; ?>
         <button type="button" class="close" data-dismiss="alert">
             <span>&times;</span>
         </button>
@@ -500,4 +499,32 @@
 
         checkbox.checked = !checkbox.checked;
     }
-</script>
+
+    document.addEventListener('click', function (e) {
+        const botaoFechar = e.target.closest('[data-dismiss="modal"]');
+        const modal = botaoFechar.closest('.modal');
+        const selecionadas = modal.querySelectorAll('.check-pendencia:checked');
+
+        if (selecionadas.length === 0) {
+            return;
+        }
+
+        const confirmar = confirm(
+            'Atenção!\n\n' +
+            'As pendências selecionadas ainda não foram notificadas.\n' +
+            'Ao sair desta janela, todas as seleções serão descartadas.\n' +
+            'Deseja realmente sair sem enviar a notificação?'
+        );
+
+        if (!confirmar) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            return;
+        }
+
+        selecionadas.forEach(function (checkbox) {
+            checkbox.checked = false;
+        });
+    }, true);
+</script> 

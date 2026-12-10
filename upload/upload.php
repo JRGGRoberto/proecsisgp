@@ -15,7 +15,7 @@ $erro = null;
 // Quando enviado o formulário
 if (isset($_FILES['arquivo'])) {
     // Configurações
-    $extensoes = ['.doc', '.txt', '.pdf', '.docx', '.jpg', '.png', '.xlsx', '.xls', '.pptx', '.ppt'];
+    $extensoes = ['.doc', '.txt', '.pdf', '.docx', '.jpg', '.png', '.xlsx', '.xls', '.pptx', '.ppt', '.csv'];
     $caminho = __DIR__.'/uploads/';
 
     // Recuperando informações do arquivo
@@ -100,7 +100,7 @@ if (isset($_FILES['arquivo'])) {
     <input 
       type="file" 
       name="arquivo" 
-      id="arquivo" accept=".doc, .txt, .pdf, .docx, .jpg, .png, .xlsx, .xls, .pptx, .ppt"/>
+      id="arquivo" accept=".doc, .txt, .pdf, .docx, .jpg, .png, .xlsx, .xls, .pptx, .ppt, .csv"/>
         
 </form>
 

@@ -27,7 +27,7 @@ function showAll($adm = 0, $nivel = 0, $caU, $ceU, $coU)
 
     $listCampus = Diversos::qry($qry2);
     foreach ($listCampus as $ca) {
-        $contudo .= addInfoCa($ca->id, $adm, $nivel, $caU, $ceU, $coU, 'show');
+        $contudo .= addInfoCa($ca->id, $adm, $nivel, $caU, $ceU, $coU, '');
     }
 
     return '

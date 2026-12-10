@@ -75,6 +75,7 @@ if (isset($_POST['valida'])) {
 
     $relatorio->regra = $regra['id'];
     $relatorio->fases = $regra['etapas'];
+    $relatorio->fases = 1;
 
     $relatorio->para_avaliar = $obProjeto->para_avaliar;
 

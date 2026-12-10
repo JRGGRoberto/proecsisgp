@@ -15,6 +15,7 @@ function mailNotificarPendencias($itensPendentes, $email_avaliador, $nome_avalia
     $assunto = 'Notificação de avaliações pendentes.';
 
     $listaPendencias = '';
+    $dataAtual = date('d/m/Y');
 
     foreach ($itensPendentes as $index => $item) {
 
@@ -83,8 +84,9 @@ function mailNotificarPendencias($itensPendentes, $email_avaliador, $nome_avalia
             <div style="padding: 15px; text-align: center; color: #888888; font-size: 11px;">
                 Este e-mail é uma notificação automática do Sistema de
                 Gerenciamento de Projetos da PROEC.
+                <br>
+                Enviado em '.$dataAtual.'
             </div>
-
         </div>
     ';
 

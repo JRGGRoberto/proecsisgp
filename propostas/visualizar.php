@@ -322,7 +322,7 @@ if (in_array($t, $anexoIII)) {
 
     $html .=
     '<table class="time">
-     <thead><tr><th class="th_cinza"><strong>'.++$count.'. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós?Graduação (ACEC III)</strong></th></tr></thead>
+     <thead><tr><th class="th_cinza"><strong>'.++$count.'. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós?Graduação (ACE I)</strong></th></tr></thead>
     <tbody><tr><td>'.$acec.'</td></tr></tbody>
     </table>'
     ;

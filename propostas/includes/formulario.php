@@ -45,7 +45,7 @@ $t = $obProjeto->tipo_exten;
 ?>
     
       <div class="form-group">
-          <label><h5><?=++$n?>. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós-Graduação (ACEC III)</h5></label>
+          <label><h5><?=++$n?>. A proposta está vinculada a alguma disciplina do curso de Graduação ou Pós-Graduação (ACE I)</h5></label>
             <select name="tide" class="form-control">
               <option value="s" <?= ($obProjeto->tide=='s')? 'selected': ' ' ?> >Sim</option> 
               <option value="n" <?= ($obProjeto->tide=='n')? 'selected': ' ' ?> >Não</option>

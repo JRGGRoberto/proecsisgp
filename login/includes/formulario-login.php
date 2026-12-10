@@ -12,9 +12,9 @@ $alertaLogin = strlen($alertaLogin) ? '<div class="alert alert-danger">'.$alerta
         <h2>UNESPAR</h2>
         <img src="../imgs/logo_unespar.png" width="150" height="160">
         <hr>
-        <h3>PLANO DE ATIVIDADES DOCENTES</h3>
-        <h4><span class="badge badge-warning">ePAD</span></h4>  
-        <span><span style="color: #002661;">PRO</span><span style="color: #007F3D;">GRAD</span></span>
+        <h5>Sistema de Gerenciamento<br>Cultura e Extensão</h5>
+        <h4><span class="badge badge-success">SisGP</span></h4>  
+        <span><span style="color: #002661;">PRO</span><span style="color: #007F3D;">EC</span></span>
 
     </div>
 
