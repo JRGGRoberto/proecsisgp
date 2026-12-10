@@ -328,6 +328,14 @@ class Projeto
                                       ->fetchObject(self::class);
     }
 
+
+    public static function getProjetoByProjMaster($id)
+    {
+        return (new Database('projmaster'))
+            ->select('id = "'.$id.'"')
+            ->fetchObject(self::class);
+    }
+
     /**
      * Método responsável por buscar uma Projeto com base em seu ID e Versão.
      *
@@ -495,7 +503,7 @@ class Projeto
 
     public function prorrogacao($dateAte)
     {
-        $this->vigen_fim_orig = $this->$this->vigen_fim;
+        $this->vigen_fim_orig = $this->vigen_fim;
         $this->vigen_fim = $dateAte;
         $this->atualizar();
     }

@@ -111,6 +111,8 @@ function mudaAbreviacaoEstadoProp($abreviacao)
         '3' => 'em execução',
         '31' => 'em execução (relatório parcial enviado)',
         '4' => 'aguardando relatório final',
+        '41' => 'relatório em avaliação',
+        '42' => 'relatório necessita adequações',
         '5' => 'finalizado',
         '6' => 'necessário adequações',
         '7' => 'necessário ressubmeter',
