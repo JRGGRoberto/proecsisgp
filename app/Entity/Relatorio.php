@@ -99,6 +99,47 @@ class Relatorio
         return $this->id;
     }
 
+    public function cadastrarByDEC()
+    {
+        $this->id = UuiuD::gera();
+        $this->ver = 0;
+
+        $det = $this->criarDetalhe();  // Para definir o $this->tipo
+
+        (new Database(self::$table))->insert([
+            'id' => $this->id,
+            'ver' => $this->ver,
+            'idproj' => $this->idproj,
+            'regra' => $this->regra,
+            'tipo' => $this->tipo,
+            'fase_atual' => 1,
+            'fases' => 1,
+            'para_avaliar' => null,
+            'tramitar' => 1,
+            'last_result' => 'a',
+            'created_at' => date('Y-m-d H:i:s'),
+            'user' => $this->user,
+        ]);
+
+        $this->popularDetalhe($det);
+        
+        $det->salvar();
+
+        if (in_array($this->tipo, ['re', 'pr'])) {
+            $Projeto = new Projeto();
+            $Projeto = $Projeto->getProjetoByProjMaster($this->idproj);
+
+            if ($this->tipo == 're') { // fazer renovação
+                $Projeto->renovacao($this->periodo_renov_ini, $this->periodo_renov_fim);
+            } elseif ($this->tipo == 'pr') { // / prorrogar
+                $Projeto->prorrogacao($this->periodo_prorroga_fim);
+            }
+        }
+       
+
+        return $this->id;
+    }
+
     public function atualizar()
     {
         (new Database(self::$table))->update(
