@@ -199,7 +199,7 @@
         <div class="col-3">
           <div class="form-group">
             <label>Início vigência<sup>1</sup></label>
-            <input type="date" name="vigen_ini" id="vigen_ini" class="form-control" value="<?php echo substr($obProjeto->vigen_ini, 0, 10); ?>"  <?php echo $dataMin; ?>  required>
+            <input type="date" name="vigen_ini" id="vigen_ini" class="form-control" value="<?php echo substr($obProjeto->vigen_ini, 0, 10); ?>"    required>
           </div>
         </div>
 

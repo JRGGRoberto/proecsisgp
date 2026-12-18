@@ -6,5 +6,6 @@ vendor/*
 .env
 qryADM/
 _*
-
+extrair.php
+info.php
 includes/funcoes/func_permissoes.php

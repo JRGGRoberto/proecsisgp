@@ -441,8 +441,9 @@ function createBT($tipo, $id, $ver = null, $form = null, $tipo_exten = null, $ti
             } else {
                 return '';
             }
+            // no break
         case 'anexar_rel':
-        return '
+            return '
             <div class="btn-group mb-2">
                 <button
                     type="button"
@@ -469,7 +470,6 @@ function createBT($tipo, $id, $ver = null, $form = null, $tipo_exten = null, $ti
                 </div>
             </div>
         ';
-            // no break
         default:
             return '';
     }
@@ -841,7 +841,6 @@ function aguardandoRelatorio($p, $userId)
 
     if (isset($rel)) {
         foreach ($rel as $relatorio) {
-
             if ($relatorio->publicado != 1) {
                 $temRelatorioEmAvaliacao = true;
             }
@@ -861,7 +860,7 @@ function aguardandoRelatorio($p, $userId)
             $link = in_array($relatorio->tipo, ['fi', 're', 'pr']) ? 'f' : 'p';
 
             $infEtapas = '['.$relatorio->fase_atual.'/'.$relatorio->fases.']';
-            
+
             $resultadoRel = '<span class="badge badge-light">
                         Em avaliação '.$infEtapas.'
                     </span>';
@@ -918,7 +917,7 @@ function aguardandoRelatorio($p, $userId)
     } elseif (in_array($userId, $usuariosEspecificos)) {
         return [
             'botoes' => createBT('visualizar', $i, $v)
-                .(!$temRelatorioEmAvaliacao ? createBT('anexar_rel', $i) : '') 
+                .(!$temRelatorioEmAvaliacao ? createBT('anexar_rel', $i) : '')
                 .(!empty($rel_Infos) ? '
                     <div class="mt-2 mb-1">
                         <strong>📊 Relatórios</strong>
@@ -926,7 +925,7 @@ function aguardandoRelatorio($p, $userId)
                     <div class="ml-2">
                         '.$rel_Infos.'
                     </div>
-                ': ''),  
+                ' : ''),
             'necessitaAlteracoes' => $necessitaAlteracoes,
         ];
     } else {

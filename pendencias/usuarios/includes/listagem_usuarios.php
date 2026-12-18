@@ -1,9 +1,13 @@
+<?php
+require_once __DIR__.'/../../../includes/funcoes/func_formatDateHour.php';
+?>
+
 <p class="text-muted mb-4">
     Selecione um usuário para visualizar suas propostas e relatórios pendentes.
 </p>
 
 <form method="get" class="mb-3">
-    <input type="hidden" name="tipo" value="usuarios">
+    <input type="hidden" name="tipo" value="usuarios">  
 
     <div class="form-group">
         <label for="colegiado">Filtrar por colegiado:</label>
@@ -35,8 +39,9 @@
 </form>
 
 <?php if ($mensagemNotificacao) { ?>
-    <div class="alert alert-<?php echo $mensagemNotificacao['tipo'] === 'erro' ? 'warning' : 'success'; ?> alert-dismissible fade show">
-        <?php echo $mensagemNotificacao['texto']; ?>
+    <div class="alert alert-<?php echo $mensagemNotificacao['tipo'] === 'erro' ? 'danger' : 'success'; ?> alert-dismissible fade show">
+        <?php echo htmlspecialchars($mensagemNotificacao['texto']); ?>
+
         <button type="button" class="close" data-dismiss="alert">
             <span>&times;</span>
         </button>
@@ -118,6 +123,7 @@
                                                                 <th>Protocolo</th>
                                                                 <th>Título</th>
                                                                 <th class="text-center">Fase</th>
+                                                                <th class="text-center">Data de criação</th>
                                                                 <th class="text-center">Dias parados</th>
                                                                 <th class="text-center">Visualizar</th>
                                                             </tr>
@@ -136,6 +142,10 @@
 
                                                                     <td class="text-center align-middle">
                                                                         <?php echo htmlspecialchars($item->fase_seq ?? ''); ?>
+                                                                    </td>
+
+                                                                    <td class="text-center align-middle">
+                                                                        <?php echo formatarData(htmlspecialchars($item->created_at ?? '')); ?>
                                                                     </td>
 
                                                                     <td class="text-center align-middle">
@@ -178,6 +188,7 @@
                                                                 <th>Protocolo</th>
                                                                 <th>Título</th>
                                                                 <th class="text-center">Fase</th>
+                                                                <th class="text-center">Data de criação</th>
                                                                 <th class="text-center">Dias parados</th>
                                                                 <th class="text-center">Visualizar</th>
                                                             </tr>
@@ -196,6 +207,10 @@
 
                                                                     <td class="text-center align-middle">
                                                                         <?php echo htmlspecialchars($item->fase_seq ?? ''); ?>
+                                                                    </td>
+
+                                                                                                                                                                                                        <td class="text-center align-middle">
+                                                                        <?php echo formatarData(htmlspecialchars($item->created_at ?? '')); ?>
                                                                     </td>
 
                                                                     <td class="text-center align-middle">
@@ -499,32 +514,4 @@
 
         checkbox.checked = !checkbox.checked;
     }
-
-    document.addEventListener('click', function (e) {
-        const botaoFechar = e.target.closest('[data-dismiss="modal"]');
-        const modal = botaoFechar.closest('.modal');
-        const selecionadas = modal.querySelectorAll('.check-pendencia:checked');
-
-        if (selecionadas.length === 0) {
-            return;
-        }
-
-        const confirmar = confirm(
-            'Atenção!\n\n' +
-            'As pendências selecionadas ainda não foram notificadas.\n' +
-            'Ao sair desta janela, todas as seleções serão descartadas.\n' +
-            'Deseja realmente sair sem enviar a notificação?'
-        );
-
-        if (!confirmar) {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            return;
-        }
-
-        selecionadas.forEach(function (checkbox) {
-            checkbox.checked = false;
-        });
-    }, true);
-</script> 
+</script>

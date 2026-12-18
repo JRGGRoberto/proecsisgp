@@ -14,9 +14,7 @@ require '../includes/msgAlert.php';
 
 require_once __DIR__.'/funcoesListagem.php';
 
-
 $qnt1 = 0;
-
 
 $_GET['pag'] = 'listagem';
 include './includes/funcoes.php';
@@ -26,89 +24,95 @@ $resultados =
 
 $consultaObj = new Diversos();
 
-function getDadosAvaliacoes($idProjeto, $proj, $progresso){
-  $where = 'id_proj = "'.$idProjeto.'"';
-  $order = 'ver desc, fase_seq desc';
+function getDadosAvaliacoes($idProjeto, $proj, $progresso)
+{
+    $where = 'id_proj = "'.$idProjeto.'"';
+    $order = 'ver desc, fase_seq desc';
 
-  $avaliacoes = Avaliacoes::getRegistros($where, $order, null);
+    $avaliacoes = Avaliacoes::getRegistros($where, $order, null);
 
-  if (count($avaliacoes) > 0) {
-    $retorno = montarTblAvalProp($avaliacoes, $idProjeto, $progresso);
+    if (count($avaliacoes) > 0) {
+        $retorno = montarTblAvalProp($avaliacoes, $idProjeto, $progresso);
+
+        return [
+            'avaliacoes' => $retorno[0],
+            'ultima' => $retorno[1],
+            'botao' => $retorno[2],
+        ];
+    }
+
+    // eprotocolo
+    if ($proj->aprov_auto == 1) {
+        return [
+            'avaliacoes' => '',
+            'ultima' => '<span class="badge badge-info">Projeto aprovado via e-Protocolo.</span>',
+            'botao' => '',
+        ];
+    }
+
+    // sem aval
     return [
-      'avaliacoes' => $retorno[0],
-      'ultima' => $retorno[1],
-      'botao' => $retorno[2]
-    ];
-  }
-
-  //eprotocolo
-  if ($proj->aprov_auto == 1) {
-      return [
         'avaliacoes' => '',
-        'ultima' => '<span class="badge badge-info">Projeto aprovado via e-Protocolo.</span>',
-        'botao' => ''
-      ];
-  }
-
-  //sem aval
-  return [
-      'avaliacoes' => '',
-      'ultima' => '<span class="badge badge-info">Não possui avaliações.</span>',
-      'botao' => ''
-  ];
+        'ultima' => '<span class="badge badge-info">Não possui avaliações.</span>',
+        'botao' => '',
+    ];
 }
 
 foreach ($projetos as $proj) {
-  ++$qnt1;
+    ++$qnt1;
 
-  $progresso = '';
-  $showRelatorios = false;
+    $progresso = '';
+    $showRelatorios = false;
 
-  //pega o valor inteiro pro case
-  $estadoOriginal = $proj->estado;
+    // pega o valor inteiro pro case
+    $estadoOriginal = $proj->estado;
+    // 4
 
-  //cria o badge do estado 
-  $estado = getEstadoProjeto($estadoOriginal);
-  $proj->estado = $estado['badge'];
+    // cria o badge do estado
+    $estado = getEstadoProjeto($estadoOriginal);
+    // $proj->estado = $estado['badge'];
 
-  //retorna os botoes de acordo com o estado
-  $botoesEstado = getBotoesProjeto($proj, $user, $userId, $estadoOriginal);
-  $btn = $botoesEstado['botoes'];
-  $necessitaAlteracoes = $botoesEstado['necessitaAlteracoes'];
+    // retorna os botoes de acordo com o estado
+    $botoesEstado = getBotoesProjeto($proj, $user, $userId, $estadoOriginal);
+    $btn = $botoesEstado['botoes'];
+    $necessitaAlteracoes = $botoesEstado['necessitaAlteracoes'];
 
-  if ($necessitaAlteracoes) {
-    $proj->estado = '<span class="badge badge-danger">Relatório final necessita adequações</span>';
-  } else {
-    $proj->estado = $estado['badge'];
-  }
+    $badge = $estado['badge'];
 
-  $nomeEstado = $estado['nome'];  
+    if ($necessitaAlteracoes) {
+        // $proj->estado = '<span class="badge badge-danger">Relatório final necessita adequações</span>';
+        $badge = '<span class="badge badge-danger">Relatório final necessita adequações</span>';
+    } /* else {
 
-  $dataFim = '';
-  if (strlen($proj->vigen_fim) > 8) {
-      $dataFim = substr($proj->vigen_fim, 8, 2).'/'.
-                substr($proj->vigen_fim, 5, 2).'/'.
-                substr($proj->vigen_fim, 0, 4);
-  }
+        $proj->estado = $estado['badge'];
+    }*/
 
-  $dataInicio = '';
-  if (strlen($proj->vigen_ini) > 8) {
-      $dataInicio = substr($proj->vigen_ini, 8, 2).'/'.
-                substr($proj->vigen_ini, 5, 2).'/'.
-                substr($proj->vigen_ini, 0, 4);
-  }
-  
-  $dadosAvaliacoes = getDadosAvaliacoes(
-      $proj->id,
-      $proj,
-      $progresso
-  );
+    $nomeEstado = $estado['nome'];
 
-  $ultimaAval = $dadosAvaliacoes['ultima'];
-  $btnAvaliacoes = $dadosAvaliacoes['botao'];
+    $dataFim = '';
+    if (strlen($proj->vigen_fim) > 8) {
+        $dataFim = substr($proj->vigen_fim, 8, 2).'/'.
+                  substr($proj->vigen_fim, 5, 2).'/'.
+                  substr($proj->vigen_fim, 0, 4);
+    }
 
-    
-  $resultados .= '
+    $dataInicio = '';
+    if (strlen($proj->vigen_ini) > 8) {
+        $dataInicio = substr($proj->vigen_ini, 8, 2).'/'.
+                  substr($proj->vigen_ini, 5, 2).'/'.
+                  substr($proj->vigen_ini, 0, 4);
+    }
+
+    $dadosAvaliacoes = getDadosAvaliacoes(
+        $proj->id,
+        $proj,
+        $progresso
+    );
+
+    $ultimaAval = $dadosAvaliacoes['ultima'];
+    $btnAvaliacoes = $dadosAvaliacoes['botao'];
+
+    $resultados .= '
     <div class="card mt-2">
       <div class="card-header">
         <div class="row align-items-center">
@@ -119,12 +123,12 @@ foreach ($projetos as $proj) {
           </div>
         </div>   
         <div class="row">
-          <div class="col-sm"><strong>Situação:</strong> '.$proj->estado.'</div>
+          <div class="col-sm"><strong>Situação:</strong> '.$badge.'</div>
         </div>';
 
-        $tipo_exten = mudaAbreviacaoTipoPropostas($proj->tipo_exten);
+    $tipo_exten = mudaAbreviacaoTipoPropostas($proj->tipo_exten);
 
-        $resultados .= '
+    $resultados .= '
         <div class="row">
           <div class="col-sm"><strong>Tipo de Proposta:</strong> '.$tipo_exten.'</div>
         </div>
@@ -179,7 +183,7 @@ $resultados .=
 $qnt1 > 0 ? $resultados : $resultados = 'Nenhum registro encontrado.';
 
 $page = basename($_SERVER['PHP_SELF']);
-$todosProjetos = ($page === 'projetos_all.php');
+$todosProjetos = ($page == 'projetos_all.php');
 
 include '../includes/paginacao.php';
 ?>
@@ -705,7 +709,7 @@ echo '</script>';
       botao.style.display = 'none';
     }
     // Mostra mensagem e esconde botão
-    else if ((campoSelec != 'vigen_ini' && campoSelec != 'vigen_fim') && valorNovo === valorAtual) {
+    else if ((campoSelec != 'vigen_ini' && campoSelec != 'vigen_fim') && valorNovo == valorAtual) {
       mensagemBox.textContent = 'Este valor é igual ao anterior!';
       botao.style.display = 'none';
     }
@@ -741,7 +745,7 @@ echo '</script>';
     let tipo = '';
 
     // Chama o campo para selecionar o novo valor de acordo com o campoAlterado (pode ser visto geral em data)
-    if (this.value === 'titulo') tipo = 'texto';
+    if (this.value == 'titulo') tipo = 'texto';
     else if (this.value === 'tide') tipo = 'selectYN';
     else if (['vigen_ini', 'vigen_fim'].includes(this.value)) tipo = 'data';
     else if (this.value == 'id_prof') tipo = 'selecCoord';

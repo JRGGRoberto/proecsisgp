@@ -73,7 +73,7 @@ error_reporting(E_ALL);
       <div class="col-3">
         <div class="form-group">
           <label for="ce1">Data de obtenção do título 	</label>
-          <input type="date" name="dt_obtn_tit" class="form-control" value="<?php echo date_format(new DateTime($vinculo->dt_obtn_tit), 'Y-m-d'); ?>"  <?php echo $readonly; ?> >
+          <input type="date" name="dt_obtn_tit" class="form-control" value="<?php echo date_format(new DateTime($vinculo->dt_obtn_tit ?: date('Y-m-d')), 'Y-m-d'); ?>"  <?php echo $readonly; ?> >
           
         </div> 
       </div>
@@ -110,10 +110,15 @@ error_reporting(E_ALL);
           <option>Selecione</option>
           <option value="TIDE" <?php echo $vinculo->rt == 'TIDE' ? 'selected' : ''; ?> >TIDE</option>
           <option value="40"   <?php echo $vinculo->rt == 40 ? 'selected' : ''; ?> >40</option>
+          <option value="36"   <?php echo $vinculo->rt == 36 ? 'selected' : ''; ?> >36</option>
           <option value="34"   <?php echo $vinculo->rt == 34 ? 'selected' : ''; ?> >34</option>
+          <option value="32"   <?php echo $vinculo->rt == 32 ? 'selected' : ''; ?> >32</option>
           <option value="28"   <?php echo $vinculo->rt == 28 ? 'selected' : ''; ?> >28</option>
+          <option value="26"   <?php echo $vinculo->rt == 26 ? 'selected' : ''; ?> >26</option>
           <option value="24"   <?php echo $vinculo->rt == 24 ? 'selected' : ''; ?> >24</option>
           <option value="20"   <?php echo $vinculo->rt == 20 ? 'selected' : ''; ?> >20</option>
+          <option value="18"   <?php echo $vinculo->rt == 18 ? 'selected' : ''; ?> >18</option>
+          <option value="15"   <?php echo $vinculo->rt == 15 ? 'selected' : ''; ?> >15</option>
           <option value="12"   <?php echo $vinculo->rt == 12 ? 'selected' : ''; ?> >12</option>
           <option value="10"   <?php echo $vinculo->rt == 10 ? 'selected' : ''; ?> >10</option>
           <option value= "9"   <?php echo $vinculo->rt == 9 ? 'selected' : ''; ?>  >9</option>

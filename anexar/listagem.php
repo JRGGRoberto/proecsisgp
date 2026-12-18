@@ -279,7 +279,9 @@ include '../includes/paginacao.php';
                         <div class="col-sm"><strong>Protocolo:</strong> <?php echo $p->protocolo; ?></div>
                     </div>
                     <div class="row">
-                        <div class="col-sm"><strong>Situação:</strong> <?php echo $p->estado; ?></div>
+                        <div class="col-sm"><strong>Situação:</strong> <?php echo $p->estado;
+
+            ?></div>
                     </div>
                     <div class="row">
                         <div class="col-sm"><strong>Tipo de proposta:</strong> <?php echo $tipo_exten; ?></div>
@@ -319,7 +321,7 @@ include '../includes/paginacao.php';
 
                         <!-- AVALIAÇÕES -->
                         <?php
-                            $avaliacoes = [];
+               $avaliacoes = [];
 
             if (!empty($formA_obj)) {
                 $avaliacoes[] = [
